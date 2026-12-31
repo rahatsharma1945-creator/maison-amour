@@ -325,11 +325,11 @@
       const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 1 / 60;
       lastTime = now;
 
-      // Exponential smoothing — identical silky feel on 60Hz, 120Hz & 144Hz monitors
-      const alpha = 1 - Math.exp(-10.5 * dt);
+      // Silky luxury inertia — velvety glide identical on 60Hz, 120Hz & 144Hz monitors
+      const alpha = 1 - Math.exp(-5.8 * dt);
       const diff = targetY - currentY;
 
-      if (Math.abs(diff) < 0.45) {
+      if (Math.abs(diff) < 0.35) {
         currentY = targetY;
         window.scrollTo({ top: Math.round(currentY), behavior: "instant" });
         stopLoop();
@@ -355,15 +355,12 @@
 
         if (dy === 0 || hasScrollableParent(e.target, dy)) return;
 
-        // Let very tiny high-frequency precision trackpad events glide natively
-        if (e.deltaMode === 0 && Math.abs(dy) < 12 && !rafId) return;
-
         e.preventDefault();
         if (rafId === null) {
           currentY = window.scrollY;
           targetY = currentY;
         }
-        targetY = Math.max(0, Math.min(maxScrollY(), targetY + dy * 1.05));
+        targetY = Math.max(0, Math.min(maxScrollY(), targetY + dy * 1.12));
         if (rafId === null) {
           lastTime = 0;
           rafId = requestAnimationFrame(step);
