@@ -4,7 +4,7 @@
 
 A zero-build, full-stack anti-tarnish jewellery storefront and private **Atelier Admin CMS** powered by **Vanilla JavaScript**, **Supabase (PostgreSQL, Auth, Storage)**, and **Netlify**. Built around a royal burgundy and champagne-gold editorial identity with WhatsApp-based conversational checkout and strict database-level security.
 
-**[Live Storefront](https://maison-amour-by-rahmat-netlifyapp.netlify.app/)** · **[Admin CMS Guide](supabase/SETUP-GUIDE.md)** · **[Database Schema (Example)](supabase/schema.example.sql)**
+**[Live Storefront (Full Preview)](https://maison-amour-by-rahmat-netlifyapp.netlify.app/index.html?preview=1)** · **[Coming Soon Launch Gate](https://maison-amour-by-rahmat-netlifyapp.netlify.app/)** · **[Admin CMS Guide](supabase/SETUP-GUIDE.md)** · **[Database Schema (Example)](supabase/schema.example.sql)**
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
@@ -16,10 +16,9 @@ A zero-build, full-stack anti-tarnish jewellery storefront and private **Atelier
 
 ## Preview
 
-<!-- Add real screenshots/GIFs into a docs/ folder or link hosted images here -->
-| Storefront (Home & Editorial) | Product Detail & Bag Drawer | Atelier Admin CMS |
+| Storefront (Home & Hero) | Featured Collection | Atelier Admin CMS (Local Export Mode) |
 | :---: | :---: | :---: |
-| *Add screenshot* | *Add screenshot* | *Add screenshot* |
+| ![Maison Amour Storefront Home](docs/storefront-home.png) | ![Maison Amour Featured Collection](docs/featured-collection.png) | ![Maison Amour Atelier Admin CMS](docs/admin-cms.png) |
 
 ---
 
@@ -143,6 +142,10 @@ maison-amour/
 │   ├── app.js                  # SPA router, search/filter/sort, drawers & modals
 │   ├── animations.js           # Scroll progress, parallax, tilt & reveal engine
 │   └── admin.js                # Admin CMS controller & offline Export Studio
+├── docs/                       # README portfolio screenshots
+│   ├── storefront-home.png
+│   ├── featured-collection.png
+│   └── admin-cms.png
 ├── images/                     # Brand & product photography (19 assets)
 ├── supabase/
 │   ├── schema.sql              # Working schema (replace or ignore before public push)
