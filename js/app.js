@@ -184,7 +184,7 @@
           </div>
         `;
       } else {
-        container.innerHTML = `<div class="product-grid is-page-turn">${list.map((p) => renderProductCard(p)).join("")}</div>`;
+        container.innerHTML = `<div class="product-grid">${list.map((p) => renderProductCard(p)).join("")}</div>`;
       }
     };
 
@@ -548,66 +548,6 @@
   /* ------------------------------------------------------------------------
      Global Event Delegation
      ------------------------------------------------------------------------ */
-  let pdpFlipTimer = null;
-
-  function flipPdpPage(targetIdx, direction) {
-    const stage = document.getElementById("pdp-stage");
-    const mainImg = document.getElementById("pdp-main-img");
-    const thumbs = Array.from(document.querySelectorAll(".pdp-thumb"));
-    if (!stage || !mainImg || !thumbs.length) return;
-
-    const total = thumbs.length;
-    const currentIdx = Math.max(0, Math.min(total - 1, parseInt(stage.getAttribute("data-pdp-index") || "0", 10)));
-    const nextIdx = ((targetIdx % total) + total) % total;
-    if (nextIdx === currentIdx) return;
-
-    const nextThumb = thumbs[nextIdx];
-    const nextSrc = nextThumb.getAttribute("data-src");
-    if (!nextSrc) return;
-
-    const dir = direction || (nextIdx > currentIdx ? "next" : "prev");
-    const prefersReduced =
-      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    stage.setAttribute("data-pdp-index", String(nextIdx));
-    const counter = document.getElementById("pdp-page-counter");
-    if (counter) {
-      counter.textContent = `${String(nextIdx + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
-    }
-
-    thumbs.forEach((el) => el.classList.remove("is-active"));
-    nextThumb.classList.add("is-active");
-
-    stage.querySelectorAll(".pdp-page-leaf").forEach((el) => el.remove());
-    clearTimeout(pdpFlipTimer);
-
-    if (prefersReduced) {
-      mainImg.src = nextSrc;
-      return;
-    }
-
-    // Create outgoing lookbook page leaf showing the previous photo
-    const leaf = document.createElement("div");
-    leaf.className = `pdp-page-leaf pdp-page-leaf--${dir}`;
-    leaf.setAttribute("aria-hidden", "true");
-    const leafImg = document.createElement("img");
-    leafImg.src = mainImg.currentSrc || mainImg.src;
-    leafImg.alt = "";
-    leaf.appendChild(leafImg);
-    stage.appendChild(leaf);
-
-    // Reveal the new page underneath with a gentle settle
-    mainImg.classList.remove("pdp-page-incoming");
-    mainImg.src = nextSrc;
-    void mainImg.offsetWidth;
-    mainImg.classList.add("pdp-page-incoming");
-
-    pdpFlipTimer = setTimeout(() => {
-      leaf.remove();
-      mainImg.classList.remove("pdp-page-incoming");
-    }, 740);
-  }
-
   function bindGlobalEvents() {
     window.addEventListener("hashchange", renderRoute);
 
@@ -621,14 +561,6 @@
       (e) => {
         if (e.key === "Escape" || e.code === "Escape") {
           closeOverlays();
-        } else if (
-          (e.key === "ArrowLeft" || e.key === "ArrowRight") &&
-          document.getElementById("pdp-stage") &&
-          !["INPUT", "TEXTAREA", "SELECT"].includes((document.activeElement?.tagName || "").toUpperCase())
-        ) {
-          const stage = document.getElementById("pdp-stage");
-          const cur = parseInt(stage.getAttribute("data-pdp-index") || "0", 10);
-          flipPdpPage(cur + (e.key === "ArrowRight" ? 1 : -1), e.key === "ArrowRight" ? "next" : "prev");
         }
       },
       true
@@ -729,16 +661,17 @@
       } else if (action === "instagram-placeholder") {
         showToast(`Placeholder handle (${SITE_CONFIG.contact.instagramHandle}). Update instagramUrl in js/data/siteConfig.js.`);
       } else if (action === "pdp-thumb") {
-        const idx = parseInt(trigger.getAttribute("data-index") || "0", 10);
-        flipPdpPage(idx);
-      } else if (action === "pdp-prev") {
-        const stage = document.getElementById("pdp-stage");
-        const cur = parseInt(stage?.getAttribute("data-pdp-index") || "0", 10);
-        flipPdpPage(cur - 1, "prev");
-      } else if (action === "pdp-next") {
-        const stage = document.getElementById("pdp-stage");
-        const cur = parseInt(stage?.getAttribute("data-pdp-index") || "0", 10);
-        flipPdpPage(cur + 1, "next");
+        const src = trigger.getAttribute("data-src");
+        const mainImg = document.getElementById("pdp-main-img");
+        if (mainImg && src) {
+          mainImg.style.opacity = "0.35";
+          setTimeout(() => {
+            mainImg.src = src;
+            mainImg.style.opacity = "1";
+          }, 120);
+        }
+        document.querySelectorAll(".pdp-thumb").forEach((el) => el.classList.remove("is-active"));
+        trigger.classList.add("is-active");
       } else if (action === "select-size") {
         pdpState.size = trigger.getAttribute("data-size");
         document.querySelectorAll(".size-btn").forEach((el) => el.classList.remove("is-active"));

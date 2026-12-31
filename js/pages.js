@@ -550,7 +550,7 @@
             <div class="pdp-grid">
               <!-- GALLERY -->
               <div class="pdp-gallery">
-                <div class="pdp-main-img-wrap" id="pdp-stage" data-pdp-index="0" data-pdp-total="${product.images.length}">
+                <div class="pdp-main-img-wrap">
                   <img
                     id="pdp-main-img"
                     src="${escapeHtml(product.images[0])}"
@@ -559,24 +559,6 @@
                   ${
                     product.badge
                       ? `<span class="product-card__badge">${escapeHtml(product.badge)}</span>`
-                      : ""
-                  }
-                  ${
-                    product.images.length > 1
-                      ? `
-                  <button
-                    type="button"
-                    class="pdp-nav-btn pdp-nav-btn--prev"
-                    data-action="pdp-prev"
-                    aria-label="Previous lookbook photo"
-                  >${Icons.chevronLeft}</button>
-                  <button
-                    type="button"
-                    class="pdp-nav-btn pdp-nav-btn--next"
-                    data-action="pdp-next"
-                    aria-label="Next lookbook photo"
-                  >${Icons.chevronRight}</button>
-                  <span class="pdp-page-counter" id="pdp-page-counter" aria-live="polite">01 / ${String(product.images.length).padStart(2, "0")}</span>`
                       : ""
                   }
                 </div>
@@ -591,7 +573,6 @@
                         type="button"
                         class="pdp-thumb ${idx === 0 ? "is-active" : ""}"
                         data-action="pdp-thumb"
-                        data-index="${idx}"
                         data-src="${escapeHtml(img)}"
                         aria-label="View image ${idx + 1} of ${escapeHtml(product.name)}"
                       >
