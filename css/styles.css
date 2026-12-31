@@ -3244,4 +3244,229 @@ a {
     transform: none !important;
     opacity: 1 !important;
   }
+  .product-grid .product-card.reveal.is-visible,
+  .product-grid.is-page-turn .product-card,
+  .pdp-page-leaf,
+  .pdp-page-incoming {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   BOOK PAGE-TURNING ANIMATIONS (Luxury Lookbook Experience)
+   - Product grids open like turning pages of a fine jewellery catalogue
+     (uses `backwards` fill-mode so spring :hover pop-up stays unlocked!)
+   - Product Detail gallery turns photos in 3D with a soft spine crease shadow
+   ========================================================================== */
+
+.product-grid {
+  perspective: 1500px;
+}
+
+.product-grid .product-card.reveal.is-visible,
+.product-grid.is-page-turn .product-card {
+  transform-origin: left center;
+  backface-visibility: hidden;
+  animation: bookLeafOpen 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger-delay, 0ms) backwards;
+}
+
+.product-grid.is-page-turn .product-card:nth-child(1) { --stagger-delay: 0ms; }
+.product-grid.is-page-turn .product-card:nth-child(2) { --stagger-delay: 65ms; }
+.product-grid.is-page-turn .product-card:nth-child(3) { --stagger-delay: 130ms; }
+.product-grid.is-page-turn .product-card:nth-child(4) { --stagger-delay: 195ms; }
+.product-grid.is-page-turn .product-card:nth-child(5) { --stagger-delay: 260ms; }
+.product-grid.is-page-turn .product-card:nth-child(6) { --stagger-delay: 325ms; }
+.product-grid.is-page-turn .product-card:nth-child(7) { --stagger-delay: 390ms; }
+.product-grid.is-page-turn .product-card:nth-child(8) { --stagger-delay: 455ms; }
+.product-grid.is-page-turn .product-card:nth-child(n+9) { --stagger-delay: 520ms; }
+
+@keyframes bookLeafOpen {
+  0% {
+    opacity: 0;
+    transform: rotateY(-34deg) translate3d(-14px, 12px, -32px) scale(0.96);
+    filter: brightness(0.84);
+  }
+  58% {
+    opacity: 1;
+    transform: rotateY(4deg) translate3d(2px, -2px, 6px) scale(1.005);
+    filter: brightness(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: rotateY(0deg) translate3d(0, 0, 0) scale(1);
+    filter: brightness(1);
+  }
+}
+
+/* PDP Lookbook 3D Page Turn Stage */
+.pdp-main-img-wrap {
+  position: relative;
+  perspective: 1600px;
+  transform-style: preserve-3d;
+  box-shadow: 0 22px 48px rgba(8, 1, 2, 0.52);
+}
+
+.pdp-page-leaf {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+  backface-visibility: hidden;
+  background: var(--burgundy-deep);
+  will-change: transform, opacity;
+}
+
+.pdp-page-leaf img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pdp-page-leaf::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Forward turn: hinges on LEFT spine and flips left */
+.pdp-page-leaf--next {
+  transform-origin: left center;
+  border-right: 1px solid rgba(240, 221, 185, 0.55);
+  box-shadow: 16px 0 38px rgba(8, 1, 2, 0.65);
+  animation: pdpTurnNext 0.7s cubic-bezier(0.32, 0.04, 0.24, 1) forwards;
+}
+
+.pdp-page-leaf--next::after {
+  background: linear-gradient(
+    90deg,
+    rgba(12, 2, 4, 0.55) 0%,
+    rgba(240, 221, 185, 0.22) 22%,
+    rgba(12, 2, 4, 0.08) 60%,
+    rgba(240, 221, 185, 0.35) 100%
+  );
+  animation: pdpCreaseFade 0.7s ease forwards;
+}
+
+/* Backward turn: hinges on RIGHT edge and flips right */
+.pdp-page-leaf--prev {
+  transform-origin: right center;
+  border-left: 1px solid rgba(240, 221, 185, 0.55);
+  box-shadow: -16px 0 38px rgba(8, 1, 2, 0.65);
+  animation: pdpTurnPrev 0.7s cubic-bezier(0.32, 0.04, 0.24, 1) forwards;
+}
+
+.pdp-page-leaf--prev::after {
+  background: linear-gradient(
+    270deg,
+    rgba(12, 2, 4, 0.55) 0%,
+    rgba(240, 221, 185, 0.22) 22%,
+    rgba(12, 2, 4, 0.08) 60%,
+    rgba(240, 221, 185, 0.35) 100%
+  );
+  animation: pdpCreaseFade 0.7s ease forwards;
+}
+
+.pdp-page-incoming {
+  animation: pdpRevealUnder 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pdpTurnNext {
+  0% {
+    opacity: 1;
+    transform: rotateY(0deg) translateZ(2px);
+  }
+  42% {
+    opacity: 0.96;
+    transform: rotateY(-56deg) translateZ(22px) scaleY(1.015);
+  }
+  100% {
+    opacity: 0;
+    transform: rotateY(-112deg) translateZ(8px) scaleY(0.985);
+  }
+}
+
+@keyframes pdpTurnPrev {
+  0% {
+    opacity: 1;
+    transform: rotateY(0deg) translateZ(2px);
+  }
+  42% {
+    opacity: 0.96;
+    transform: rotateY(56deg) translateZ(22px) scaleY(1.015);
+  }
+  100% {
+    opacity: 0;
+    transform: rotateY(112deg) translateZ(8px) scaleY(0.985);
+  }
+}
+
+@keyframes pdpCreaseFade {
+  0% { opacity: 0; }
+  35% { opacity: 0.95; }
+  100% { opacity: 0.65; }
+}
+
+@keyframes pdpRevealUnder {
+  0% {
+    transform: scale(1.045);
+    filter: brightness(0.76);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+/* Luxury Prev / Next Page Controls & Folio Page Counter */
+.pdp-nav-btn {
+  position: absolute;
+  top: 50%;
+  z-index: 6;
+  width: 38px;
+  height: 38px;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(24, 3, 6, 0.68);
+  border: 1px solid rgba(240, 221, 185, 0.42);
+  color: var(--gold-light);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.pdp-nav-btn svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.6;
+}
+
+.pdp-nav-btn--prev { left: 0.85rem; }
+.pdp-nav-btn--next { right: 0.85rem; }
+
+.pdp-nav-btn:hover {
+  background: rgba(36, 6, 9, 0.92);
+  border-color: var(--gold-light);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.pdp-page-counter {
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0.85rem;
+  z-index: 6;
+  padding: 0.3rem 0.68rem;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--gold-light);
+  background: rgba(24, 3, 6, 0.72);
+  border: 1px solid rgba(240, 221, 185, 0.36);
+  backdrop-filter: blur(6px);
+  pointer-events: none;
 }
