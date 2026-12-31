@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://maison-amour-by-rahmat-netlifyapp.netlify.app/sitemap.xml
