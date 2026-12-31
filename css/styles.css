@@ -78,7 +78,7 @@ body {
     radial-gradient(ellipse 70% 50% at 15% 40%, rgba(74, 15, 24, 0.35) 0%, transparent 70%),
     radial-gradient(ellipse 70% 50% at 85% 75%, rgba(74, 15, 24, 0.32) 0%, transparent 70%),
     var(--burgundy);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body.no-scroll {
@@ -198,6 +198,7 @@ a {
   justify-content: center;
   overflow: hidden;
   border-radius: 4px;
+  isolation: isolate;
 }
 
 .monogram-crest img {
@@ -207,6 +208,11 @@ a {
   mix-blend-mode: lighten;
   -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 56%, transparent 100%);
   mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 56%, transparent 100%);
+}
+
+/* Avoid full-page blend recomposites under the sticky header while scrolling */
+.site-header .monogram-crest img {
+  mix-blend-mode: normal;
 }
 
 .velvet-frame {
@@ -520,7 +526,8 @@ a {
   background: rgba(34, 5, 10, 0.97);
   border-bottom: 1px solid rgba(216, 184, 132, 0.22);
   overflow-x: clip;
-  transition: background-color var(--t-fast), border-color var(--t-fast), box-shadow var(--t-fast);
+  transform: translateZ(0);
+  transition: background-color var(--t-fast), border-color var(--t-fast);
 }
 
 .site-header.is-scrolled {
@@ -1531,7 +1538,7 @@ a {
   text-transform: uppercase;
   color: var(--cream-soft);
   background: rgba(54, 11, 18, 0.55);
-  transition: all var(--t-fast);
+  transition: border-color var(--t-fast), background-color var(--t-fast), color var(--t-fast);
 }
 
 .pill:hover {
@@ -1799,7 +1806,7 @@ a {
   font-size: 0.74rem;
   color: var(--cream-soft);
   background: var(--burgundy-deep);
-  transition: all var(--t-fast);
+  transition: border-color var(--t-fast), background-color var(--t-fast), color var(--t-fast);
 }
 
 .size-btn:hover {
@@ -2526,12 +2533,13 @@ a {
 .footer-links a {
   font-size: 0.81rem;
   color: var(--cream-soft);
-  transition: color var(--t-fast), padding-left var(--t-fast);
+  display: inline-block;
+  transition: color var(--t-fast), transform var(--t-fast);
 }
 
 .footer-links a:hover {
   color: var(--gold-light);
-  padding-left: 3px;
+  transform: translateX(3px);
 }
 
 .footer-swans {
@@ -2684,6 +2692,7 @@ a {
   z-index: 2100;
   transform-origin: left center;
   transform: scaleX(0);
+  will-change: transform;
   background: linear-gradient(90deg, var(--gold-deep) 0%, var(--gold-light) 55%, var(--gold) 100%);
   box-shadow: 0 0 10px rgba(240, 221, 185, 0.7);
   pointer-events: none;
@@ -2709,6 +2718,7 @@ a {
   inset: 0;
   z-index: 1;
   overflow: hidden;
+  contain: layout paint;
   pointer-events: none;
 }
 
@@ -2827,7 +2837,7 @@ a {
 
 /* 6. Velvet Frame Glossy Gold Sheen Sweep (hover-only, zero idle cost) */
 .tilt-ready {
-  transition: transform 0.35s var(--ease-luxury), box-shadow var(--t-fast);
+  transition: transform 0.35s var(--ease-luxury);
 }
 
 .tilt-ready:hover {
@@ -2873,7 +2883,7 @@ a {
   content: "";
   position: absolute;
   top: 0;
-  left: -120%;
+  left: 0;
   width: 70%;
   height: 100%;
   background: linear-gradient(
@@ -2882,14 +2892,14 @@ a {
     rgba(255, 250, 238, 0.48) 50%,
     transparent 100%
   );
-  transform: skewX(-20deg);
-  transition: left 0.65s var(--ease-luxury);
+  transform: translate3d(-180%, 0, 0) skewX(-20deg);
+  transition: transform 0.65s var(--ease-luxury);
   pointer-events: none;
 }
 
 .btn--gold:hover::after,
 .btn--primary:hover::after {
-  left: 145%;
+  transform: translate3d(210%, 0, 0) skewX(-20deg);
 }
 
 /* 8. Staggered Grid Item Reveal */
@@ -2998,6 +3008,7 @@ a {
 .luxury-marquee {
   position: relative;
   overflow: hidden;
+  contain: layout paint;
   padding-block: 1.05rem;
   background: linear-gradient(90deg, #190306 0%, #3A0C14 50%, #190306 100%);
   border-block: 1px solid var(--border-strong);
@@ -3007,6 +3018,7 @@ a {
 .luxury-marquee__track {
   display: flex;
   width: max-content;
+  will-change: transform;
   animation: marqueeGlide 32s linear infinite;
 }
 
@@ -3050,8 +3062,8 @@ a {
 }
 
 @keyframes marqueeGlide {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
 }
 
 /* Static Luxury Border Glow on Signature Frames (zero per-frame repaint) */
@@ -3076,7 +3088,6 @@ a {
 
 .split-feature__media {
   transition: transform 0.25s linear;
-  will-change: transform;
 }
 
 /* Smooth Image Hover Glow on Social Gallery */
@@ -3109,11 +3120,32 @@ a {
 
 .product-card,
 .product-card.reveal.is-visible {
+  contain: layout style;
   transition:
-    transform 0.46s cubic-bezier(0.34, 1.32, 0.64, 1),
-    border-color 0.34s ease,
-    box-shadow 0.44s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.34s ease;
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.26s ease,
+    opacity 0.24s ease;
+}
+
+.product-card__media {
+  transform: translateZ(0);
+}
+
+/* GPU-cached hover glow (blurred ONCE, faded via opacity — zero blur repaint on hover) */
+.product-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  box-shadow: 0 26px 46px rgba(8, 1, 2, 0.68), 0 0 28px rgba(240, 221, 185, 0.26);
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.product-card:hover::after,
+.product-card:focus-within::after {
+  opacity: 1;
 }
 
 /* Illuminating champagne-gold hairline drawn outward from center along card top */
@@ -3146,8 +3178,7 @@ a {
   z-index: 10;
   opacity: 1;
   border-color: var(--gold-light);
-  transform: translate3d(0, -16px, 0) scale(1.052);
-  box-shadow: 0 30px 60px rgba(8, 1, 2, 0.72), 0 0 34px rgba(240, 221, 185, 0.3);
+  transform: translate3d(0, -14px, 0) scale(1.04);
 }
 
 .product-card:active,
@@ -3212,19 +3243,47 @@ a {
 /* Matching refined spring pop-up on Category cards */
 .category-card,
 .category-card.reveal.is-visible {
+  contain: layout style;
   transition:
-    transform 0.46s cubic-bezier(0.34, 1.32, 0.64, 1),
-    border-color 0.32s ease,
-    box-shadow 0.44s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.34s ease;
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.26s ease,
+    opacity 0.24s ease;
 }
 
 .category-card:hover,
 .category-card.reveal.is-visible:hover {
   z-index: 8;
   border-color: var(--gold-light);
-  transform: translate3d(0, -12px, 0) scale(1.04);
-  box-shadow: 0 26px 52px rgba(8, 1, 2, 0.66), 0 0 28px rgba(240, 221, 185, 0.28);
+  transform: translate3d(0, -10px, 0) scale(1.03);
+}
+
+/* Removed content-visibility from main sections so scroll height stays locked with zero jump */
+.site-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 480px;
+}
+
+/* Low-end device safeguard: keeps luxury design intact while freeing GPU memory & preventing crashes */
+body.low-power-mode .hero-sparkles,
+body.low-power-mode .sparkle-burst {
+  display: none !important;
+}
+
+body.low-power-mode .luxury-marquee__track,
+.luxury-marquee.is-offscreen .luxury-marquee__track {
+  animation-play-state: paused !important;
+  will-change: auto !important;
+}
+
+body.low-power-mode .scroll-progress-bar,
+body.low-power-mode .product-card::after {
+  will-change: auto !important;
+  box-shadow: none !important;
+}
+
+body.low-power-mode .product-card:hover,
+body.low-power-mode .category-card:hover {
+  transform: translate3d(0, -4px, 0) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
