@@ -14,7 +14,7 @@ window.SITE_CONFIG = {
   tagline: "Where every piece tells a love story.",
   // Set comingSoonMode to true to greet visitors with coming-soon.html while
   // keeping your full store accessible via index.html?preview=1
-  comingSoonMode: false, // Visitors see full official website
+  comingSoonMode: false, // Set to true to enable Coming Soon launch gate
   currencySymbol: "₹",
   currencyCode: "INR",
   locale: "en-IN",
@@ -37,17 +37,17 @@ window.SITE_CONFIG = {
   // =========================================================================
   contact: {
     // Enter digits only with country code, no "+" or spaces. Example: "919876543210"
-    whatsappNumber: "917710128992",
-    whatsappDisplay: "+91 77101 28992",
-    isWhatsappPlaceholder: false,
+    whatsappNumber: "919876543210",
+    whatsappDisplay: "+91 98765 43210",
+    isWhatsappPlaceholder: true,
 
     // Instagram handle & URL
     instagramHandle: "@maisonamourofficial",
     instagramUrl: "https://www.instagram.com/maisonamourofficial/",
 
     // Business email
-    email: "maisonamourofficial26@gmail.com",
-    isEmailPlaceholder: false,
+    email: "hello@example.com",
+    isEmailPlaceholder: true,
 
     responseNote:
       "Message us on WhatsApp or Instagram for piece inquiries, ring sizing help, gifting details, and order confirmation.",
