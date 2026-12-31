@@ -551,10 +551,24 @@
   function bindGlobalEvents() {
     window.addEventListener("hashchange", renderRoute);
 
-    window.addEventListener("scroll", () => {
-      const header = document.getElementById("site-header");
-      if (header) header.classList.toggle("is-scrolled", window.scrollY > 24);
-    });
+    let headerScrolled = null;
+    let scrollTicking = false;
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        requestAnimationFrame(() => {
+          scrollTicking = false;
+          const next = window.scrollY > 24;
+          if (next === headerScrolled) return;
+          headerScrolled = next;
+          const header = document.getElementById("site-header");
+          if (header) header.classList.toggle("is-scrolled", next);
+        });
+      },
+      { passive: true }
+    );
 
     document.addEventListener(
       "keydown",
